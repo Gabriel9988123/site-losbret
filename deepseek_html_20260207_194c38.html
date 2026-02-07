@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberXpert - Serviços de Hackers Profissionais & Discretos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --bg-card: #111111;
+            --primary-purple: #a855f7;
+            --primary-purple-light: #c084fc;
+            --neon-green: #22c55e;
+            --neon-green-light: #4ade80;
+            --text-light: #f1f5f9;
+            --text-gray: #94a3b8;
+            --border-color: #2d3748;
+            --shadow-neon: 0 0 10px rgba(168, 85, 247, 0.5);
+            --shadow-green: 0 0 10px rgba(34, 197, 94, 0.5);
+            --gradient-purple: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            --gradient-green: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: var(--primary-purple);
+            filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.8));
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-purple-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header-badges {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .online-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--neon-green);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .rating-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .track-order {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gradient-purple);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .track-order:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(90deg, var(--primary-purple), var(--primary-purple-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-light);
+        }
+
+        .section-title span {
+            color: var(--primary-purple);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-purple);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .benefit-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon.purple {
+            color: var(--primary-purple);
+        }
+
+        .benefit-icon.green {
+            color: var(--neon-green);
+        }
+
+        .benefit-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .benefit-description {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background-color: var(--bg-darker);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-purple);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-popular {
+            background-color: rgba(34, 197, 94, 0.2);
+            color: var(--neon-green);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-new {
+            background-color: rgba(168, 85, 247, 0.2);
+            color: var(--primary-purple);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .badge-highlight {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .service-icon {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary-purple);
+        }
+
+        .service-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .service-description {
+            color: var(--text-gray);
+            font-size: 15px;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+        }
+
+        .service-price-note {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .service-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(168, 85, 247, 0.1);
+            color: var(--primary-purple);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-btn:hover {
+            background-color: rgba(168, 85, 247, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer-cta {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .cta-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .cta-title span {
+            color: var(--primary-purple);
+        }
+
+        .footer-bottom {
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .footer-selectors {
+            display: flex;
+            gap: 15px;
+        }
+
+        .selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            color: var(--text-gray);
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Modal de Serviço */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--primary-purple);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--text-light);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary-purple);
+        }
+
+        .modal-price {
+            font-size: 24px;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .modal-description {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .modal-features {
+            margin-bottom: 25px;
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .modal-feature i {
+            color: var(--neon-green);
+        }
+
+        .modal-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .header-badges {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="logo-text">CyberXpert</div>
+                </div>
+
+                <div class="header-badges">
+                    <div class="online-badge">
+                        <div class="online-dot"></div>
+                        <span>Online 24/7</span>
+                    </div>
+                    <div class="rating-badge">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>4.8/5</span>
+                    </div>
+                    <button class="track-order">
+                        <i class="fas fa-search"></i>
+                        <span>Acompanhar Pedido</span>
+                    </button>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Serviços de Hackers Profissionais & Discretos</h1>
+            <p class="hero-subtitle">Soluções digitais especializadas para suas necessidades mais complexas. Equipe de especialistas em segurança cibernética 24/7</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Nossos Serviços</span>
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Fale Conosco</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Por que escolher a <span>CyberXpert</span>?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon purple">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="benefit-title">100% Seguro</h3>
+                    <p class="benefit-description">Total discrição e privacidade garantida. Seus dados e nossa comunicação permanecem completamente confidenciais.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon green">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="benefit-title">Rápido e Eficiente</h3>
+                    <p class="benefit-description">Resultados em 24-48 horas para a maioria dos serviços. Garantia de satisfação ou seu dinheiro de volta.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon purple">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="benefit-title">Profissionais Certificados</h3>
+                    <p class="benefit-description">Nossa equipe é composta por hackers éticos com certificações internacionais em segurança cibernética.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Nossos <span>Serviços</span></h2>
+            <div class="services-grid" id="servicesGrid">
+                <!-- Os cards de serviço serão inseridos via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="footer-cta" id="contact">
+        <div class="container">
+            <h2 class="cta-title">Pronto para <span>Resolver Seu Problema</span>?</h2>
+            <a href="#" class="btn btn-primary" style="padding: 18px 40px; font-size: 20px;">
+                <i class="fas fa-comments"></i>
+                <span>Fale Conosco Agora</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="copyright">
+                    © 2025 CyberXpert. Todos os direitos reservados.
+                </div>
+                <div class="footer-selectors">
+                    <div class="selector">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Português BR</span>
+                    </div>
+                    <div class="selector">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>BRL R$</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de mais informações sobre os serviços da CyberXpert" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title" id="modalTitle">Serviço</h3>
+            <div class="modal-price" id="modalPrice">R$ 0,00</div>
+            <p class="modal-description" id="modalDescription">Descrição do serviço.</p>
+            <div class="modal-features" id="modalFeatures">
+                <!-- Recursos serão inseridos via JavaScript -->
+            </div>
+            <button class="modal-contact-btn">
+                <i class="fab fa-whatsapp"></i>
+                <span>Falar com Especialista no WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos serviços
+        const servicesData = [
+            { 
+                id: 1, 
+                title: "Hackear WhatsApp", 
+                icon: "fab fa-whatsapp",
+                description: "Acesso completo a conversas, mídias e informações de qualquer conta WhatsApp.",
+                price: "R$ 500+",
+                badge: "popular",
+                features: ["Acesso a conversas", "Histórico de mensagens apagadas", "Localização em tempo real", "Status online/offline"]
+            },
+            { 
+                id: 2, 
+                title: "Hackear Celular", 
+                icon: "fas fa-mobile-alt",
+                description: "Acesso remoto a qualquer smartphone Android ou iOS. Monitoramento completo.",
+                price: "R$ 700+",
+                badge: "popular",
+                features: ["Monitoramento de chamadas", "Acesso a mensagens SMS", "Controle de câmera e microfone", "Rastreamento de localização"]
+            },
+            { 
+                id: 3, 
+                title: "Hackear Instagram", 
+                icon: "fab fa-instagram",
+                description: "Recuperação de conta hackeada ou acesso a qualquer perfil do Instagram.",
+                price: "R$ 500+",
+                badge: "popular",
+                features: ["Acesso a mensagens diretas", "Histórico de posts e stories", "Lista de seguidores/seguindo", "Informações de login"]
+            },
+            { 
+                id: 4, 
+                title: "Hackear Facebook", 
+                icon: "fab fa-facebook",
+                description: "Acesso completo a qualquer conta do Facebook, incluindo Messenger.",
+                price: "R$ 500+",
+                badge: null,
+                features: ["Acesso ao perfil completo", "Mensagens do Messenger", "Lista de amigos", "Histórico de atividades"]
+            },
+            { 
+                id: 5, 
+                title: "Hackear TikTok", 
+                icon: "fab fa-tiktok",
+                description: "Acesso a qualquer conta do TikTok, vídeos privados e informações do perfil.",
+                price: "R$ 400+",
+                badge: "new",
+                features: ["Acesso a vídeos privados", "Informações do perfil", "Histórico de visualizações", "Lista de seguidores"]
+            },
+            { 
+                id: 6, 
+                title: "Hackear Faculdade", 
+                icon: "fas fa-graduation-cap",
+                description: "Alteração de notas, frequência e acesso a sistemas acadêmicos.",
+                price: "Sob consulta",
+                badge: "highlight",
+                features: ["Alteração de notas", "Modificação de frequência", "Acesso a sistemas internos", "Emissão de documentos"]
+            },
+            { 
+                id: 7, 
+                title: "Rastrear Pessoa", 
+                icon: "fas fa-map-marker-alt",
+                description: "Localização em tempo real de qualquer pessoa através do celular.",
+                price: "R$ 200+",
+                badge: null,
+                features: ["Localização em tempo real", "Histórico de locais", "Geofence (áreas delimitadas)", "Alertas de movimento"]
+            },
+            { 
+                id: 8, 
+                title: "Recuperação de Fundos", 
+                icon: "fas fa-money-bill-wave",
+                description: "Recuperação de valores perdidos em golpes, criptomoedas ou bloqueios bancários.",
+                price: "10% do valor",
+                badge: "new",
+                features: ["Golpes online", "Criptomoedas perdidas", "Bloqueios bancários", "Estornos de transações"]
+            },
+            { 
+                id: 9, 
+                title: "Descobrir um Fake", 
+                icon: "fas fa-user-secret",
+                description: "Identificação de perfis falsos e descoberta da identidade real por trás deles.",
+                price: "R$ 200+",
+                badge: null,
+                features: ["Identificação da pessoa real", "Localização aproximada", "Histórico de atividades", "Conexões conhecidas"]
+            },
+            { 
+                id: 10, 
+                title: "Remoção de Conteúdo", 
+                icon: "fas fa-trash-alt",
+                description: "Remoção de conteúdo online indesejado, imagens, vídeos ou informações.",
+                price: "R$ 200+",
+                badge: null,
+                features: ["Remoção de imagens", "Exclusão de vídeos", "Limpeza de informações", "Bloqueio de republicação"]
+            },
+            { 
+                id: 11, 
+                title: "Serviço Sob Medida", 
+                icon: "fas fa-user-cog",
+                description: "Soluções personalizadas para necessidades específicas não listadas aqui.",
+                price: "Sob consulta",
+                badge: null,
+                features: ["Análise personalizada", "Solução específica", "Orçamento detalhado", "Equipe dedicada"]
+            },
+            { 
+                id: 12, 
+                title: "Investigação Digital", 
+                icon: "fas fa-search",
+                description: "Investigação completa de atividades online, histórico e conexões.",
+                price: "R$ 200+",
+                badge: null,
+                features: ["Histórico de atividades", "Conexões e relacionamentos", "Análise de padrões", "Relatório detalhado"]
+            },
+            { 
+                id: 13, 
+                title: "Hackear WiFi", 
+                icon: "fas fa-wifi",
+                description: "Acesso a redes WiFi protegidas e quebra de senhas de segurança.",
+                price: "R$ 90+",
+                badge: "new",
+                features: ["Quebra de senhas WPA/WPA2", "Acesso à rede", "Monitoramento de tráfego", "Velocidade ilimitada"]
+            },
+            { 
+                id: 14, 
+                title: "Hackear Websites", 
+                icon: "fas fa-globe",
+                description: "Testes de penetração, recuperação de acesso ou modificação de sites.",
+                price: "R$ 600+",
+                badge: null,
+                features: ["Testes de penetração", "Recuperação de acesso", "Modificação de conteúdo", "Proteção contra ataques"]
+            },
+            { 
+                id: 15, 
+                title: "Hackear E-mail", 
+                icon: "fas fa-envelope",
+                description: "Acesso a qualquer conta de e-mail (Gmail, Outlook, Yahoo, etc.).",
+                price: "R$ 450+",
+                badge: null,
+                features: ["Acesso completo à caixa de entrada", "E-mails enviados/excluídos", "Contatos e agenda", "Arquivos anexados"]
+            },
+            { 
+                id: 16, 
+                title: "Torne-se um Hacker", 
+                icon: "fas fa-user-graduate",
+                description: "Curso completo para iniciantes se tornarem hackers éticos profissionais.",
+                price: "R$ 100+",
+                badge: "highlight",
+                features: ["Módulos teóricos e práticos", "Certificação reconhecida", "Suporte personalizado", "Acesso vitalício"]
+            },
+            { 
+                id: 17, 
+                title: "Criação / Desenvolvimento", 
+                icon: "fas fa-code",
+                description: "Desenvolvimento de software, aplicativos ou sistemas sob medida.",
+                price: "Sob consulta",
+                badge: null,
+                features: ["Desenvolvimento de software", "Aplicativos móveis", "Sistemas web", "Manutenção e suporte"]
+            },
+            { 
+                id: 18, 
+                title: "Hackear Jogos", 
+                icon: "fas fa-gamepad",
+                description: "Modificação de jogos online (Free Fire, COD, etc.) com vantagens ilimitadas.",
+                price: "R$ 75–100+",
+                badge: "new",
+                features: ["Aimbot e wallhack", "Moedas e recursos ilimitados", "Desbloqueio de itens", "Contas premium"]
+            }
+        ];
+
+        // Elementos DOM
+        const servicesGrid = document.getElementById('servicesGrid');
+        const serviceModal = document.getElementById('serviceModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalFeatures = document.getElementById('modalFeatures');
+        const menuToggle = document.getElementById('menuToggle');
+
+        // Gerar cards de serviços
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            
+            servicesData.forEach(service => {
+                const badgeClass = service.badge ? `badge-${service.badge}` : '';
+                const badgeText = service.badge === 'popular' ? 'Popular' : 
+                                 service.badge === 'new' ? 'Novo' : 
+                                 service.badge === 'highlight' ? 'Destaque' : '';
+                
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    ${service.badge ? `<div class="service-badge ${badgeClass}">${badgeText}</div>` : ''}
+                    <div class="service-icon">
+                        <i class="${service.icon}"></i>
+                    </div>
+                    <h3 class="service-title">${service.title}</h3>
+                    <p class="service-description">${service.description}</p>
+                    <div class="service-price">${service.price}</div>
+                    <button class="service-btn" data-id="${service.id}">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>+ Detalhes</span>
+                    </button>
+                `;
+                
+                servicesGrid.appendChild(serviceCard);
+                
+                // Adicionar evento de clique para abrir o modal
+                const detailBtn = serviceCard.querySelector('.service-btn');
+                detailBtn.addEventListener('click', () => openServiceModal(service.id));
+            });
+        }
+
+        // Abrir modal com detalhes do serviço
+        function openServiceModal(serviceId) {
+            const service = servicesData.find(s => s.id === serviceId);
+            
+            if (!service) return;
+            
+            modalTitle.textContent = service.title;
+            modalPrice.textContent = service.price;
+            modalDescription.textContent = service.description;
+            
+            // Limpar e adicionar features
+            modalFeatures.innerHTML = '';
+            service.features.forEach(feature => {
+                const featureElement = document.createElement('div');
+                featureElement.className = 'modal-feature';
+                featureElement.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>${feature}</span>
+                `;
+                modalFeatures.appendChild(featureElement);
+            });
+            
+            // Exibir modal
+            serviceModal.style.display = 'flex';
+        }
+
+        // Fechar modal
+        modalClose.addEventListener('click', () => {
+            serviceModal.style.display = 'none';
+        });
+
+        // Fechar modal ao clicar fora
+        window.addEventListener('click', (e) => {
+            if (e.target === serviceModal) {
+                serviceModal.style.display = 'none';
+            }
+        });
+
+        // Menu toggle para mobile
+        menuToggle.addEventListener('click', () => {
+            const headerBadges = document.querySelector('.header-badges');
+            headerBadges.style.display = headerBadges.style.display === 'flex' ? 'none' : 'flex';
+            
+            if (headerBadges.style.display === 'flex') {
+                headerBadges.style.flexDirection = 'column';
+                headerBadges.style.position = 'absolute';
+                headerBadges.style.top = '100%';
+                headerBadges.style.right = '20px';
+                headerBadges.style.backgroundColor = 'var(--bg-card)';
+                headerBadges.style.padding = '20px';
+                headerBadges.style.borderRadius = '10px';
+                headerBadges.style.border = '1px solid var(--border-color)';
+                headerBadges.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
+                headerBadges.style.gap = '15px';
+                headerBadges.style.zIndex = '1000';
+            }
+        });
+
+        // Ajustar menu em resize da janela
+        window.addEventListener('resize', () => {
+            const headerBadges = document.querySelector('.header-badges');
+            if (window.innerWidth > 768) {
+                headerBadges.style.display = 'flex';
+                headerBadges.style.position = 'static';
+                headerBadges.style.flexDirection = 'row';
+                headerBadges.style.backgroundColor = 'transparent';
+                headerBadges.style.padding = '0';
+                headerBadges.style.border = 'none';
+                headerBadges.style.boxShadow = 'none';
+            } else {
+                headerBadges.style.display = 'none';
+            }
+        });
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            
+            // Adicionar efeito de digitação no título hero (opcional)
+            const heroTitle = document.querySelector('.hero-title');
+            const originalText = heroTitle.textContent;
+            heroTitle.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    heroTitle.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            };
+            
+            // Iniciar efeito após um breve delay
+            setTimeout(typeWriter, 500);
+            
+            // Adicionar rolagem suave para links âncora
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
